@@ -21,19 +21,27 @@ import {
 } from "@mui/material";
 
 import { useState } from "react";
+import type { Todo } from "../types";
+
+interface ToDoProps {
+    todo: Todo;
+    handleclick: (todo: Todo) => void;
+    handleDell: (todo: Todo) => void;
+    onUpdate: (todo: Todo) => void;
+}
 
 export default function ToDo({
     todo,
     handleclick,
     handleDell,
     onUpdate
-}) {
+}: ToDoProps) {
 
-    const [open, setOpen] = useState(false);
-    const [opens, setOpens] = useState(false);
+    const [open, setOpen] = useState<boolean>(false);
+    const [opens, setOpens] = useState<boolean>(false);
 
-    const [title, setTitle] = useState(todo.title);
-    const [des, setDes] = useState(todo.des);
+    const [title, setTitle] = useState<string>(todo.title);
+    const [des, setDes] = useState<string>(todo.des);
 
     function handleEditOpen() {
         setTitle(todo.title);

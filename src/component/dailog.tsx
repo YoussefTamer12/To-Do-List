@@ -1,11 +1,18 @@
 import { useState } from "react";
+import type { ChangeEvent } from "react";
 import { Dialog, DialogActions, DialogContent, DialogTitle, Button, TextField, IconButton } from "@mui/material";
 import { ModeEditOutlineOutlined } from "@mui/icons-material";
+import type { Todo } from "../types";
 
-export default function EditDialog({ todo, onUpdate }) {
-    const [open, setOpen] = useState(false);
-    const [title, setTitle] = useState(todo.title);
-    const [des, setDes] = useState(todo.des);
+interface EditDialogProps {
+    todo: Todo;
+    onUpdate: (todo: Todo) => void;
+}
+
+export default function EditDialog({ todo, onUpdate }: EditDialogProps) {
+    const [open, setOpen] = useState<boolean>(false);
+    const [title, setTitle] = useState<string>(todo.title);
+    const [des, setDes] = useState<string>(todo.des);
 
     const handleSave = () => {
         // تحديث المهمة بالبيانات الجديدة
@@ -34,7 +41,7 @@ export default function EditDialog({ todo, onUpdate }) {
                         fullWidth
                         variant="outlined"
                         value={title}
-                        onChange={(e) => setTitle(e.target.value)}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)}
                         style={{ marginBottom: "15px", marginTop: "10px" }}
                     />
                     <TextField
@@ -45,7 +52,7 @@ export default function EditDialog({ todo, onUpdate }) {
                         multiline
                         rows={3}
                         value={des}
-                        onChange={(e) => setDes(e.target.value)}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => setDes(e.target.value)}
                     />
                 </DialogContent>
                 <DialogActions>

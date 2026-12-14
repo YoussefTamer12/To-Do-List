@@ -5,10 +5,11 @@ import { createTheme, ThemeProvider } from '@mui/material'
 import { TodosCon } from './context/todosCon'
 import { v4 as uuid } from "uuid"
 import { useState, useEffect } from 'react'
+import type { Todo } from './types'
 
 const theme = createTheme({
     typography: {
-        fontFamily: ["lato"],
+        fontFamily: "lato",
     },
     palette: {
         primary: {
@@ -17,7 +18,7 @@ const theme = createTheme({
     }
 })
 
-const todos = [
+const todos: Todo[] = [
     {
         id: uuid(),
         title: "Study Course",
@@ -38,12 +39,12 @@ const todos = [
     }
 ]
 
-function getInitialTodos() {
+function getInitialTodos(): Todo[] {
     try {
         const savedTodos = localStorage.getItem("todo");
 
         if (savedTodos !== null) {
-            return JSON.parse(savedTodos);
+            return JSON.parse(savedTodos) as Todo[];
         }
 
         return todos;
@@ -55,7 +56,7 @@ function getInitialTodos() {
 
 function App() {
 
-    const [doto, setdoto] = useState(getInitialTodos);
+    const [doto, setdoto] = useState<Todo[]>(getInitialTodos);
 
     useEffect(() => {
         localStorage.setItem("todo", JSON.stringify(doto));

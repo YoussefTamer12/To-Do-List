@@ -15,18 +15,21 @@ import {
 import ToDo from "./toDo";
 
 import { useContext, useState } from "react";
+import type { MouseEvent } from "react";
 import { TodosCon } from "../context/todosCon";
 import { v4 as uuid } from "uuid";
+import { isTodoFilter } from "../types";
+import type { Todo, TodoFilter } from "../types";
 
 export default function DoList() {
 
-    const [tit, setTit] = useState("");
+    const [tit, setTit] = useState<string>("");
 
     const { doto, setdoto } = useContext(TodosCon);
 
-    const [toDoType, setToDoType] = useState("ALL");
+    const [toDoType, setToDoType] = useState<TodoFilter>("ALL");
 
-    function handleclick(todo) {
+    function handleclick(todo: Todo) {
 
         const updatedTodos = doto.map((t) => {
             if (t.id === todo.id) {
@@ -42,7 +45,7 @@ export default function DoList() {
         setdoto(updatedTodos);
     }
 
-    function handleDel(todo) {
+    function handleDel(todo: Todo) {
 
         const updatedTodos = doto.filter(
             (t) => t.id !== todo.id
@@ -51,7 +54,7 @@ export default function DoList() {
         setdoto(updatedTodos);
     }
 
-    function handleUpdateTask(updatedTodo) {
+    function handleUpdateTask(updatedTodo: Todo) {
 
         const updatedTodos = doto.map((t) => {
             if (t.id === updatedTodo.id) {
@@ -70,7 +73,7 @@ export default function DoList() {
 
         if (!title) return;
 
-        const newTodo = {
+        const newTodo: Todo = {
             id: uuid(),
             title: title,
             des: "",
@@ -82,7 +85,7 @@ export default function DoList() {
         setTit("");
     }
 
-    let beRender = doto;
+    let beRender: Todo[] = doto;
 
     if (toDoType === "Done") {
         beRender = doto.filter((d) => d.iscomp);
@@ -101,8 +104,8 @@ export default function DoList() {
         />
     ));
 
-    function onDisplay(e, newValue) {
-        if (newValue !== null) {
+    function onDisplay(_e: MouseEvent<HTMLElement>, newValue: string | null) {
+        if (newValue !== null && isTodoFilter(newValue)) {
             setToDoType(newValue);
         }
     }
